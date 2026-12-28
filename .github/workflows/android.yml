@@ -1,71 +1,33 @@
 name: Build Android APK
-
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "**.gd"
-      - "**.tscn"
-      - "**.tres"
-      - "project.godot"
-      - "export_presets.cfg"
+      - "lib/**"
+      - "pubspec.yaml"
       - ".github/workflows/android.yml"
-
 jobs:
   android:
     runs-on: ubuntu-latest
-    env:
-      GODOT_VERSION: "4.3.0"
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
         with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
-
-      - name: Install Android SDK packages
-        run: |
-          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmdline-tools;latest" "ndk;23.2.8568313"
-
-      - name: Set up Godot and Android export templates
-        uses: chickensoft-games/setup-godot@v2
-        with:
-          version: ${{ env.GODOT_VERSION }}
-          use-dotnet: false
-          include-templates: true
-
-      - name: Configure Android debug signing
-        run: |
-          mkdir -p "$HOME/.android" build
-          keytool -genkeypair -v \
-            -keystore "$HOME/.android/debug.keystore" \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -dname "CN=Android Debug,O=Android,C=US" \
-            -keyalg RSA -keysize 2048 -validity 10000
-
-      - name: Import Godot project
-        run: godot --headless --editor --path . --quit
-
-      - name: Export Android debug APK
-        run: |
-          godot --headless --path . --export-debug "Android" build/SandboxEngineering.apk
-          test -s build/SandboxEngineering.apk
-
+          channel: stable
+          cache: true
+      - name: Create Android project scaffold
+        run: flutter create . --platforms=android --project-name sandbox_engineering
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Analyze Flutter app
+        run: flutter analyze --no-pub
+      - name: Build debug APK
+        run: flutter build apk --debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SandboxEngineering-Android
-          path: build/SandboxEngineering.apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
           if-no-files-found: error
           retention-days: 30
