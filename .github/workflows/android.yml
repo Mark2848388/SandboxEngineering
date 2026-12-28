@@ -1,15 +1,13 @@
-name: Build Android APK
+name: Flutter Android APK
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - "lib/**"
-      - "test/**"
-      - "pubspec.yaml"
-      - ".github/workflows/android.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
 jobs:
-  android:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,18 +15,19 @@ jobs:
         with:
           channel: stable
           cache: true
-      - name: Create Android project scaffold
-        run: flutter create . --platforms=android --project-name sandbox_engineering
-      - name: Resolve dependencies
+      - name: Generate Android project
+        run: flutter create --platforms=android --org com.orvynlabs .
+      - name: Install dependencies
         run: flutter pub get
-      - name: Analyze Flutter app
+      - name: Analyze
         run: flutter analyze --no-pub
-      - name: Build debug APK
-        run: flutter build apk --debug
+      - name: Test
+        run: flutter test
+      - name: Build APK
+        run: flutter build apk --release
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: SandboxEngineering-Android
-          path: build/app/outputs/flutter-apk/app-debug.apk
+          name: sandbox-engineering-android
+          path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
-          retention-days: 30

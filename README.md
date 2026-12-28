@@ -1,25 +1,21 @@
-# SANDBOX: ENGINEERING
+# SANDBOX: ENGINEERING — Pixel Sandbox
 
-A 2D side-view engineering and physics sandbox for Android, built with Flutter and Dart.
+A fresh Flutter-only Android pixel sandbox. No Godot files or dependencies.
 
-## Current prototype features
-- Falling sand and flowing water
-- Stone, wood, fire and rising steam
-- Placeable boiler, steam engine and generator
-- Basic heat and power simulation
-- Touch placement, pan and zoom
-- Pause and clear controls
+## First playable build
+- Pixel-grid falling sand and flowing water
+- Solid stone and wood
+- Fire that spreads to nearby wood and fades
+- Touch/drag painting, eraser, pause and clear
+- Dark minimal interface
 
-## Build Android APK
-GitHub Actions builds a debug APK automatically on changes to the Flutter app.
+## Build
+```bash
+flutter create --platforms=android --org com.orvynlabs .
+flutter pub get
+flutter analyze
+flutter test
+flutter build apk --release
+```
 
-1. Open **Actions**.
-2. Select **Build Android APK**.
-3. Download **SandboxEngineering-Android** from the run's Artifacts.
-
-## Technology
-- Flutter / Dart
-- CustomPainter 2D simulation
-- Android APK via GitHub Actions
-
-This is an actively developed prototype. Pipes, pressure networks, conveyors and full mechanical power transmission are planned but not yet implemented.
+GitHub Actions builds the release APK and uploads it as an artifact.

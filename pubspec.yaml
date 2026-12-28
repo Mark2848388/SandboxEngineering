@@ -1,6 +1,6 @@
 name: sandbox_engineering
-description: Engineering physics sandbox for Android.
-publish_to: none
+description: A pixel-art falling-sand physics sandbox.
+publish_to: 'none'
 version: 1.0.0+1
 environment:
   sdk: '>=3.3.0 <4.0.0'
