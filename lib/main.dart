@@ -84,8 +84,8 @@ class _SandboxScreenState extends State<SandboxScreen> {
             for (int dx = -1; dx <= 1; dx++) {
               final nx = x + dx, ny = y + dy;
               if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
-              if (at(nx, ny) == wood && random.nextInt(5) == 0) put(nx, ny, fire);
-              if (at(nx, ny) == water && random.nextInt(4) == 0) put(nx, ny, empty);
+              if (at(nx, ny) == wood && random.nextInt(5) == 0) { put(nx, ny, fire); }
+              if (at(nx, ny) == water && random.nextInt(4) == 0) { put(nx, ny, empty); }
             }
           }
           if (free(x, y - 1) && random.nextBool()) { put(x, y - 1, fire); }
