@@ -1,7 +1,14 @@
-.godot/
-.export/
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
 build/
-*.apk
-*.aab
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+# Android signing
 *.keystore
 *.jks
+# IDE
+.idea/
+*.iml
