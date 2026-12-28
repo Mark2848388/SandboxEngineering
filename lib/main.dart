@@ -293,7 +293,7 @@ class PixelPainter extends CustomPainter{
           if(power[i]==1){p.color=const Color(0xFF9BE36D);canvas.drawRect(Rect.fromLTWH(r.left+cw*.4,r.top+ch*.4,cw*.2,ch*.2),p);}
         }else{
           p.color=Mat.colors[v];canvas.drawRect(r,p);
-          if(v==Mat.fire||v==Mat.lava||v==Mat.uranium){p.color=Colors.white.withValues(alpha:v==Mat.fire?.22:.12);canvas.drawRect(Rect.fromLTWH(r.left+cw*.25,r.top+ch*.2,cw*.35,ch*.35),p);}
+          if(v==Mat.fire||v==Mat.lava||v==Mat.uranium){p.color=Colors.white.withValues(alpha:v==Mat.fire ? .22 : .12);canvas.drawRect(Rect.fromLTWH(r.left+cw*.25,r.top+ch*.2,cw*.35,ch*.35),p);}
           if(v==Mat.wire&&power[i]==1){p.color=const Color(0xFF9BE36D);canvas.drawRect(Rect.fromLTWH(r.left,r.top+ch*.4,r.width,ch*.2),p);}
           if(v==Mat.pipe){p.color=const Color(0xFF253544);canvas.drawRect(Rect.fromLTWH(r.left+cw*.25,r.top,cw*.5,r.height),p);}
         }
