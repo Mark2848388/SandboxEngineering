@@ -1,23 +1,25 @@
 # SANDBOX: ENGINEERING
 
-A 2D Android engineering sandbox built with Godot 4.
+A 2D side-view engineering and physics sandbox for Android, built with Flutter and Dart.
 
-## Current prototype
-- Hybrid pixel-art presentation and dark industrial interface.
-- Sand, water, stone, wood, fire and steam material simulation.
-- Placeable boiler, steam engine, generator, pipes and conveyor.
-- Boiler heat, steam particles, rotating engine flywheel and generated power.
-- Touch placement, camera panning, mouse-wheel zoom, pause and clear.
-- Starter workshop with a boiler / engine / generator demonstration.
+## Current prototype features
+- Falling sand and flowing water
+- Stone, wood, fire and rising steam
+- Placeable boiler, steam engine and generator
+- Basic heat and power simulation
+- Touch placement, pan and zoom
+- Pause and clear controls
 
-## Run
-Install Godot 4.3 or newer, import `project.godot`, and run the main project.
+## Build Android APK
+GitHub Actions builds a debug APK automatically on changes to the Flutter app.
 
-## Android
-Install the Godot Android export templates and configure an Android export preset. The project uses GL Compatibility for broad mobile support.
+1. Open **Actions**.
+2. Select **Build Android APK**.
+3. Download **SandboxEngineering-Android** from the run's Artifacts.
 
-## Roadmap
-1. Improve simulation stability and material interactions.
-2. Add pressure / pipe networks and mechanical power transmission.
-3. Add more machinery, vehicles, automation and save slots.
-4. Optimize for Android and publish signed APK builds.
+## Technology
+- Flutter / Dart
+- CustomPainter 2D simulation
+- Android APK via GitHub Actions
+
+This is an actively developed prototype. Pipes, pressure networks, conveyors and full mechanical power transmission are planned but not yet implemented.
