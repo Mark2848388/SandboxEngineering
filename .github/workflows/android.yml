@@ -15,17 +15,55 @@ on:
 jobs:
   android:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.3.0
+    env:
+      GODOT_VERSION: "4.3.0"
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "cmdline-tools;latest" "ndk;23.2.8568313"
+
+      - name: Set up Godot and Android export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+
+      - name: Configure Android debug signing
+        run: |
+          mkdir -p "$HOME/.android" build
+          keytool -genkeypair -v \
+            -keystore "$HOME/.android/debug.keystore" \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+
+      - name: Import Godot project
+        run: godot --headless --editor --path . --quit
+
       - name: Export Android debug APK
         run: |
-          mkdir -p build
           godot --headless --path . --export-debug "Android" build/SandboxEngineering.apk
+          test -s build/SandboxEngineering.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: SandboxEngineering-Android
           path: build/SandboxEngineering.apk
           if-no-files-found: error
+          retention-days: 30
