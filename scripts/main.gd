@@ -188,7 +188,7 @@ func _simulate() -> void:
 						cells[y][x + dir] = v
 						cells[y][x] = EMPTY
 					elif v == STEAM and randf() < 0.02:
-					cells[y][x] = EMPTY
+						cells[y][x] = EMPTY
 			elif v == FIRE:
 				for dx in [-1, 0, 1]:
 					for dy in [-1, 0, 1]:
