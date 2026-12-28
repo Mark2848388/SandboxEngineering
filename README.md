@@ -1,13 +1,23 @@
-# SANDBOX: ENGINEERING — Pixel Sandbox
+# SANDBOX: ENGINEERING 2.0
 
-A fresh Flutter-only Android pixel sandbox. No Godot files or dependencies.
+Flutter pixel-material sandbox for Android.
 
-## First playable build
-- Pixel-grid falling sand and flowing water
-- Solid stone and wood
-- Fire that spreads to nearby wood and fades
-- Touch/drag painting, eraser, pause and clear
-- Dark minimal interface
+## Materials and simulation
+- 41 selectable elements across powders, liquids, gases, construction materials, radioactive materials and machinery.
+- Falling powders, flowing liquids and rising gases.
+- Fire spreads according to fuel type, creates smoke, heats nearby cells, evaporates water and melts ice. Water turns fire-adjacent cells into steam.
+- Lava ignites flammable materials and vaporizes water.
+- Acid dissolves selected neighboring materials.
+- Uranium and radioactive waste are fictional sandbox materials with simplified, non-realistic effects.
+
+## First machinery systems
+- Boiler: when heated by fire or lava, emits steam.
+- Steam turbine: consumes nearby steam and produces a short mechanical-power signal.
+- Internal-combustion engine: consumes nearby fuel gas and oxygen, produces exhaust and mechanical power.
+- Generator: detects adjacent powered engines/turbines and lights adjacent wire cells.
+- Battery: provides a simple powered state.
+
+Machine behavior is an early prototype; it is not a thermodynamic or engineering-accurate simulator yet. Pipes, fans and more advanced machine interactions are planned for later iterations.
 
 ## Build
 ```bash
