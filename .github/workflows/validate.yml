@@ -1,22 +1,21 @@
-name: Godot validation
-
+name: Flutter validation
 on:
   push:
     branches: [main]
+    paths: ["lib/**", "pubspec.yaml", ".github/workflows/validate.yml"]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: chickensoft-games/setup-godot@v2
+      - uses: subosito/flutter-action@v2
         with:
-          version: 4.3.0
-          use-dotnet: false
-      - name: Import project and parse scripts
-        run: godot --headless --editor --path . --quit
-      - name: Headless startup smoke test
-        run: timeout 20s godot --headless --path . --quit-after 5
+          channel: stable
+          cache: true
+      - run: flutter create . --platforms=android --project-name sandbox_engineering
+      - run: flutter pub get
+      - run: flutter analyze --no-pub
+      - run: flutter test
